@@ -35,7 +35,7 @@ export async function handleMessage(req, res, next) {
     const { content, conversation: conversationId } = req.body;
     const user = req.user;
 
-    let conversation = null
+    let conversation = null 
 
     if (!conversationId) {
 
@@ -94,7 +94,7 @@ export async function handleMessage(req, res, next) {
 
     // ––––––––––––––––––––– set headers for SSE ––––––––––––––––––––––
     res.setHeader('Content-Type', 'text/event-stream');
-    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Cache-Control', 'no-cache'); 
     res.setHeader('Connection', 'keep-alive');
 
     // ––––––––––––––––––––– send conversation details via SSE –––––––––––––––––––––
