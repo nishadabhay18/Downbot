@@ -20,6 +20,7 @@ const conversationSlice = createSlice({
   reducers: {
     conversationsLoaded(state, { payload }) {
       const known = new Set(payload.map(({ id }) => id));
+      
       // Keep conversations created locally while the list request was in flight.
       const local = state.conversation.filter(({ id }) => !known.has(id));
       state.conversation = [...local, ...[...payload].sort(byNewest)];
@@ -93,6 +94,7 @@ export const {
   userMessageSent, conversationStarted, aiTokenReceived, aiMessageCompleted, aiMessageFailed,
 } = conversationSlice.actions;
 export default conversationSlice.reducer;
+
 
 // Narrow selectors: each returns a primitive or a reference that only changes when its own data does.
 export const selectConversationList = (state) => state.conversation.conversation;
