@@ -30,6 +30,7 @@ const tools = await adapter.listTools();
  * @desc handle the user message
  * req.body should contain the user message and conversation ID (conversationId is optional)
  */
+
 export async function handleMessage(req, res, next) {
 
     const { content, conversation: conversationId } = req.body;
@@ -134,6 +135,7 @@ export async function handleMessage(req, res, next) {
  * @route /api/v1/conversation/
  * @desc get all the conversation of the user
  */
+
 export async function getAllConversations(req, res) {
     const user = req.user;
     const conversations = await findConversationsByUser(user.id);
@@ -146,6 +148,7 @@ export async function getAllConversations(req, res) {
  * @route /api/v1/conversation/messages/:conversationId
  * @desc get all messages of a specific conversation
  */
+
 export async function getMessagesByConversation(req, res, next) {
     const { conversationId } = req.params;
     const user = req.user;
